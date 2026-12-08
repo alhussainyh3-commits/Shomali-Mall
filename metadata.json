@@ -1,0 +1,6 @@
+{
+  "name": "شوملي مول - SHOMALI MALL",
+  "description": "سوق مدينة الشوملي المحلي في العراق للتسوق والتوصيل السريع بين الزبائن والتجار والمناديب.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

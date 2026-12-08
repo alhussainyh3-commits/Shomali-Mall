@@ -1,0 +1,301 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Unified Fluid Responsive Typography Scale for Shomali Mall (360px -> 1440px) */
+@theme {
+  --text-xs: clamp(0.75rem, 0.725rem + 0.11vw, 0.825rem);
+  --text-xs--line-height: 1.55;
+
+  --text-sm: clamp(0.8125rem, 0.785rem + 0.14vw, 0.90625rem);
+  --text-sm--line-height: 1.6;
+
+  --text-base: clamp(0.90625rem, 0.87rem + 0.18vw, 1rem);
+  --text-base--line-height: 1.65;
+
+  --text-lg: clamp(1.03125rem, 0.96rem + 0.3vw, 1.21875rem);
+  --text-lg--line-height: 1.4;
+
+  --text-xl: clamp(1.15625rem, 1.05rem + 0.45vw, 1.4375rem);
+  --text-xl--line-height: 1.35;
+
+  --text-2xl: clamp(1.3125rem, 1.15rem + 0.65vw, 1.75rem);
+  --text-2xl--line-height: 1.3;
+
+  --text-3xl: clamp(1.5rem, 1.28rem + 0.9vw, 2.0625rem);
+  --text-3xl--line-height: 1.25;
+}
+
+@layer base {
+  html {
+    font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+    font-size: 16px;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+    line-height: 1.6;
+  }
+
+  .font-mono-num {
+    font-family: 'IBM Plex Mono', 'Cairo', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Page / Hero Titles (18px mobile -> 25px desktop) */
+  .shomali-page-title {
+    font-size: clamp(1.125rem, 0.98rem + 0.6vw, 1.5625rem);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  /* Section Headings (16px mobile -> 20px desktop) */
+  .shomali-section-title {
+    font-size: clamp(1rem, 0.92rem + 0.35vw, 1.25rem);
+    line-height: 1.38;
+    text-wrap: balance;
+  }
+
+  /* Store & Product Card Titles (13.5px mobile -> 15.7px desktop) */
+  .shomali-card-title {
+    font-size: clamp(0.84375rem, 0.8rem + 0.2vw, 0.98rem);
+    line-height: 1.45;
+  }
+
+  /* Comfortable Arabic Body Copy (13px mobile -> 15px desktop) */
+  .shomali-body {
+    font-size: clamp(0.8125rem, 0.785rem + 0.14vw, 0.9375rem);
+    line-height: 1.65;
+  }
+
+  /* Subtext & Metadata (strictly >= 12px on mobile -> 13.2px desktop) */
+  .shomali-subtext {
+    font-size: clamp(0.75rem, 0.725rem + 0.11vw, 0.825rem);
+    line-height: 1.55;
+  }
+
+  /* Prices & Key Figures (14.5px mobile -> 18px desktop) */
+  .shomali-price {
+    font-size: clamp(0.90625rem, 0.85rem + 0.25vw, 1.125rem);
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Dashboard KPI & Wallet Totals (18px mobile -> 23px desktop) */
+  .shomali-kpi {
+    font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.4375rem);
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Primary & Secondary Action Buttons (12.25px mobile -> 14px desktop) */
+  .shomali-btn {
+    font-size: clamp(0.765rem, 0.74rem + 0.14vw, 0.875rem);
+    line-height: 1.25;
+  }
+
+  /* Portal & Category Tabs (fits 3-column Arabic labels cleanly on 360px+) */
+  .shomali-tab {
+    font-size: clamp(0.735rem, 0.71rem + 0.14vw, 0.875rem);
+    line-height: 1.25;
+  }
+
+  /* Mobile Bottom Navigation Labels */
+  .shomali-nav-label {
+    font-size: clamp(0.72rem, 0.7rem + 0.08vw, 0.78rem);
+    line-height: 1.2;
+  }
+
+  /* Status Badges & Counters (>= 12px readable) */
+  .shomali-badge {
+    font-size: clamp(0.75rem, 0.73rem + 0.08vw, 0.8rem);
+    line-height: 1.3;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.leaflet-container {
+  direction: ltr;
+  max-width: 100%;
+  font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+}
+
+.dark .leaflet-container {
+  filter: brightness(0.9) contrast(1.06);
+}
+
+/* Smooth Instagram Reels double-tap heart burst animation */
+@keyframes reelHeartPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35) rotate(-8deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.18) rotate(4deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.96) rotate(0deg);
+  }
+  75% {
+    opacity: 0.95;
+    transform: translate(-50%, -58%) scale(1.04) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -76%) scale(1.22) rotate(0deg);
+  }
+}
+
+.animate-reel-heart-pop {
+  animation: reelHeartPop 860ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth full-screen mobile & desktop modal open/close transitions (GPU compositor only) */
+@keyframes shomaliBackdropIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes shomaliBackdropOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes shomaliSheetIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes shomaliSheetOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
+
+.animate-modal-backdrop-in {
+  animation: shomaliBackdropIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-backdrop-out {
+  animation: shomaliBackdropOut 175ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.animate-modal-sheet-in {
+  animation: shomaliSheetIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-modal-sheet-out {
+  animation: shomaliSheetOut 175ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes shomaliBottomSheetIn {
+  0% {
+    opacity: 0.7;
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-bottom-sheet-in {
+  animation: shomaliBottomSheetIn 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Floating top notification banner slide-in, slide-up exit, and thin progress bar */
+@keyframes shomaliToastSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes shomaliToastSlideOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -115%, 0) scale(0.97);
+  }
+}
+
+@keyframes shomaliToastProgress {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+.animate-toast-slide-in {
+  animation: shomaliToastSlideIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-toast-slide-out {
+  animation: shomaliToastSlideOut 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-toast-progress {
+  animation-name: shomaliToastProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  transform-origin: right center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

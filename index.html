@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>شوملي مول - SHOMALI MALL</title>
+    <meta
+      name="description"
+      content="سوق مدينة الشوملي المحلي في العراق للتسوق والتوصيل السريع بين الزبائن والتجار والمناديب."
+    />
+    <meta property="og:title" content="شوملي مول - SHOMALI MALL" />
+    <meta
+      property="og:description"
+      content="سوق مدينة الشوملي المحلي في العراق للتسوق والتوصيل السريع بين الزبائن والتجار والمناديب."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/pwa-512x512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1D63D8" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="شوملي مول" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"
+      defer
+    ></script>
+    <script>
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      if (window.location.origin === "https://shomali-mall-1.ai.studio") {
+        window.__SHOMALI_ONESIGNAL_INIT_QUEUED__ = true;
+        OneSignalDeferred.push(async function(OneSignal) {
+          try {
+            await OneSignal.init({
+              appId: "dfb56285-bec6-455f-b74f-9593ca1fd188",
+            });
+          } catch (_err) {
+            // Gracefully ignore SDK init errors in restricted or offline environments
+          }
+        });
+      }
+    </script>
+  </head>
+  <body class="bg-[#F0F2F5] dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
